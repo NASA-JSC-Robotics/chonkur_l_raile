@@ -44,7 +44,7 @@
         <plugin plugin="mujoco.pid">
           <instance name="${tf_prefix}finger_pid">
             <config key="kp" value="100000"/>
-            <config key="ki" value="0"/>
+            <config key="ki" value="100000"/>
             <config key="kd" value="750"/>
             <config key="imax" value="185"/>
             <!-- on hw, the recorded velocity is roughly this at a 0.5 velocity scale -->
@@ -62,7 +62,7 @@
           <motor class="clr_size2" name="${tf_prefix}wrist_1_joint" joint="${tf_prefix}wrist_1_joint"/>
           <motor class="clr_size2" name="${tf_prefix}wrist_2_joint" joint="${tf_prefix}wrist_2_joint"/>
           <motor class="clr_size2" name="${tf_prefix}wrist_3_joint" joint="${tf_prefix}wrist_3_joint"/>
-          <plugin tendon="${tf_prefix}split" name="${tf_prefix}finger_1_joint" plugin="mujoco.pid" actdim="1" instance="${tf_prefix}finger_pid" ctrlrange="0.0 0.025" forcerange="-185 185"/>
+          <plugin tendon="${tf_prefix}split" name="${tf_prefix}finger_1_joint" plugin="mujoco.pid" actdim="2" instance="${tf_prefix}finger_pid" ctrlrange="0.0 0.025" forcerange="-185 185"/>
       </actuator>
 
       <!--
